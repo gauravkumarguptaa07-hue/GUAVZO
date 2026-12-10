@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUAVZO — Beyond Ordinary</title>
+<style>
+:root{
+ --dark:#111116;--orange:#ff5728;--bg:#f5f5f7;
+ --muted:#777;--white:#fff;--border:#e9e9ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#18181b}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.top-strip{background:#08080b;color:white;text-align:center;padding:9px;font-size:12px;letter-spacing:1px}
+header{background:var(--dark);color:white;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0002}
+.nav{max-width:1450px;margin:auto;min-height:75px;padding:12px 4%;display:flex;align-items:center;gap:25px}
+.logo{font-size:29px;font-weight:1000;letter-spacing:2px;white-space:nowrap}
+.logo span{color:var(--orange)}
+.searchbox{display:flex;flex:1;max-width:650px;background:white;border-radius:8px;overflow:hidden}
+.searchbox input{border:0;outline:0;padding:13px;width:100%;color:#222}
+.searchbox button{background:var(--orange);color:white;padding:0 20px;border:0}
+.nav-actions{display:flex;align-items:center;gap:15px;margin-left:auto}
+.nav-actions button{background:transparent;color:white;border:0;font-size:13px;white-space:nowrap}
+.nav-actions strong{color:var(--orange)}
+.nav-cats{display:flex;gap:25px;padding:12px 5%;overflow-x:auto;background:#202027;color:#eee;font-size:13px;white-space:nowrap}
+.nav-cats a:hover{color:#ff825f}
+.hero{min-height:500px;background:radial-gradient(circle at 75% 45%,#76351e,#29202a 40%,#101014 75%);color:white;display:flex;align-items:center;padding:65px 8%;position:relative;overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:650px;animation:rise .9s ease}
+.eyebrow{color:#ff956f;font-weight:bold;letter-spacing:4px;font-size:12px;margin-bottom:20px}
+.hero h1{font-size:clamp(48px,7vw,88px);font-weight:1000;line-height:.96;letter-spacing:-4px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#ded9dc;line-height:1.7;max-width:440px;margin:23px 0 27px}
+.btn{background:var(--orange);color:white;border:0;border-radius:7px;padding:14px 23px;font-weight:bold;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #ff572855}
+.hero-art{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:350px;height:350px;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero-art div{font-size:155px;filter:drop-shadow(0 15px 20px #0008);animation:float 3s ease-in-out infinite}
+.hero-stamp{position:absolute;right:0;bottom:45px;background:var(--orange);border-radius:50%;width:85px;height:85px;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:900;transform:rotate(12deg)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(-15px) rotate(4deg)}}
+.ticker{background:var(--orange);color:white;padding:13px;overflow:hidden;white-space:nowrap;font-weight:900;letter-spacing:3px}
+.ticker span{display:inline-block;animation:marquee 24s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{max-width:1450px;margin:auto;padding:55px 4%}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.section-title h2{font-size:30px}
+.section-title p{font-size:13px;color:var(--muted);margin-top:7px}
+.categories{display:grid;grid-template-columns:repeat(10,minmax(90px,1fr));gap:12px;overflow-x:auto;padding-bottom:5px}
+.cat{background:white;border:1px solid var(--border);border-radius:13px;padding:18px 10px;text-align:center;min-width:90px;transition:.2s}
+.cat:hover{background:var(--dark);color:white;transform:translateY(-4px)}
+.cat-icon{font-size:30px;margin-bottom:9px}
+.cat-name{font-size:12px;font-weight:bold}
+.promo{max-width:1370px;margin:0 auto 15px;padding:36px 5%;border-radius:18px;background:linear-gradient(110deg,#16161d,#572c20);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.promo h2{font-size:clamp(28px,4vw,43px)}
+.promo p{color:#ddd;margin:10px 0 20px}
+.promo-art{font-size:90px;animation:float 3s infinite}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.toolbar input,.toolbar select{padding:12px;border:1px solid var(--border);border-radius:8px;background:white;min-width:145px;outline-color:var(--orange)}
+.toolbar input{flex:1}
+.toolbar button{border:1px solid var(--border);background:white;padding:10px 14px;border-radius:8px}
+.toolbar button.active{background:var(--dark);color:white}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.product{background:white;border-radius:12px;overflow:hidden;position:relative;border:1px solid #eee;transition:.22s}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 28px #00000012}
+.product-photo{height:205px;background:#eee;position:relative;overflow:hidden;cursor:pointer}
+.product-photo img{height:100%;width:100%;object-fit:contain;transition:.4s}
+.product:hover .product-photo img{transform:scale(1.06)}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:white;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:bold}
+.heart{position:absolute;right:10px;top:9px;background:white;border:0;border-radius:50%;width:33px;height:33px;font-size:18px;z-index:2}
+.product-info{padding:13px}
+.brand{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px}
+.product-name{font-size:14px;margin:7px 0;min-height:34px;line-height:1.3}
+.rating{color:#e99b16;font-size:12px;margin-bottom:8px}
+.price{font-size:17px;font-weight:900}
+.old-price{font-size:11px;color:#999;text-decoration:line-through;margin-left:5px}
+.discount{font-size:11px;color:#16834a;margin-left:5px}
+.product-buttons{display:flex;gap:7px;margin-top:12px}
+.add{background:var(--dark);color:white;border:0;border-radius:6px;padding:10px 5px;flex:1;font-size:11px;font-weight:bold}
+.add:hover{background:var(--orange)}
+.compare-btn{background:#f0f0f2;border:0;border-radius:6px;padding:0 10px;font-size:11px}
+.empty{text-align:center;padding:50px;color:#777;grid-column:1/-1}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.trust-card{background:white;padding:22px;border-radius:12px;text-align:center}
+.trust-card b{display:block;margin:9px 0}
+.trust-card span{font-size:12px;color:#777}
+footer{background:#101014;color:white;padding:48px 6%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer p{color:#aaa;font-size:13px;line-height:1.8;margin-top:12px}
+footer h3{margin-bottom:10px;font-size:15px}
+.footer-bottom{background:#08080b;color:#aaa;text-align:center;padding:15px;font-size:12px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;right:-440px;top:0;height:100vh;width:min(420px,100%);background:white;z-index:50;padding:23px;transition:.3s;overflow:auto}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#eee;border-radius:50%;width:35px;height:35px;font-size:17px}
+.cart-row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.cart-row img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#eee}
+.cart-row-info{flex:1}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:25px;height:25px;border:0;background:#eee;border-radius:5px}
+.cart-summary{border-top:1px solid #ddd;margin-top:20px;padding-top:18px}
+.summary-line{display:flex;justify-content:space-between;margin:10px 0;font-size:14px}
+.total{font-size:20px;font-weight:900}
+.full{width:100%;margin-top:13px}
+.modal-wrap{display:none;position:fixed;inset:0;background:#0009;z-index:60;align-items:center;justify-content:center;padding:15px}
+.modal-wrap.show{display:flex}
+.modal{background:white;width:min(850px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:25px;position:relative}
+.modal-close{position:absolute;right:15px;top:15px;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:18px;z-index:2}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.detail-layout img{width:100%;height:350px;object-fit:contain;border-radius:10px;background:#eee}
+.detail-layout h2{margin:12px 0}
+.detail-layout p{color:#666;line-height:1.7;margin:12px 0}
+.detail-price{font-size:27px;font-weight:900;margin:18px 0}
+.option{padding:10px;border:1px solid #ddd;border-radius:6px;margin:5px 5px 5px 0;background:white}
+.option.selected{border-color:var(--orange);background:#fff3ee}
+.form-row{margin:14px 0}
+.form-row label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.form-row input,.form-row select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px}
+.notice{background:#fff4e9;color:#81451c;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin:12px 0}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#17171b;color:white;padding:13px 22px;border-radius:30px;z-index:100;display:none;font-size:13px}
+@media(max-width:1100px){.product-grid{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(10,100px)}.hero-art{right:4%;opacity:.7}}
+@media(max-width:760px){
+ .nav{flex-wrap:wrap;gap:12px;padding:12px 4%}
+ .logo{font-size:24px}.searchbox{order:3;flex-basis:100%;max-width:none}
+ .nav-actions{gap:12px}.nav-actions button{font-size:11px}
+ .hero{min-height:450px;padding:50px 6%}.hero h1{font-size:58px}
+ .hero-art{right:-100px;opacity:.25;width:280px;height:280px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product-photo{height:160px}.product-info{padding:10px}
+ .product-name{font-size:13px}.price{font-size:15px}
+ .section{padding:38px 4%}.section-title h2{font-size:25px}
+ .promo{margin:0 4% 10px}.promo-art{font-size:60px}
+ .trust{grid-template-columns:repeat(2,1fr)}
+ footer{grid-template-columns:1fr 1fr}
+ .detail-layout{grid-template-columns:1fr}.detail-layout img{height:260px}
+}
+@media(max-width:400px){.nav-actions{gap:8px}.nav-actions button{font-size:10px}.hero h1{font-size:48px}.product-photo{height:140px}}
+</style>
+</head>
+<body>
+<div class="top-strip">WELCOME TO GUAVZO • DISCOVER YOUR NEXT FAVOURITE THING</div>
+<header>
+ <div class="nav">
+  <a class="logo" href="#home">GUAV<span>ZO</span></a>
+  <div class="searchbox">
+   <input id="searchInput" type="search" placeholder="Search products, brands and more..." oninput="renderProducts()">
+   <button onclick="renderProducts()">⌕</button>
+  </div>
+  <div class="nav-actions">
+   <button onclick="showWishlist()">♡ Wishlist <strong id="wishCount">0</strong></button>
+   <button onclick="showAccount()">♙ Account</button>
+   <button onclick="showHelp()">❔ Help</button>
+   <button onclick="openCart()">🛒 Cart <strong id="cartCount">0</strong></button>
+  </div>
+ </div>
+ <div class="nav-cats">
+  <a href="#home">Home</a><a href="#categories">Categories</a>
+  <a href="#products">All Products</a><a href="#deals">Top Deals</a>
+  <a href="#benefits">Why GUAVZO</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy">
+  <div class="eyebrow">THE NEW GENERATION STORE</div>
+  <h1>BEYOND<br>THE <span>ORDINARY.</span></h1>
+  <p>Discover your style. Explore gadgets, fashion, sportswear and everyday essentials — all in one place.</p>
+  <button class="btn" onclick="goToProducts()">EXPLORE NOW ↗</button>
+ </div>
+ <div class="hero-art"><div>🏏</div><div class="hero-stamp">PLAY<br>YOUR<br>GAME</div></div>
+</section>
+<div class="ticker"><span>GUAVZO ✦ STYLE YOUR WAY ✦ NEW DROPS ✦ BIG ENERGY ✦ SHOP YOUR FAVOURITES ✦ GUAVZO ✦ STYLE YOUR WAY ✦ NEW DROPS ✦ BIG ENERGY ✦ SHOP YOUR FAVOURITES ✦</span></div>
+
+<section class="section" id="categories">
+ <div class="section-title"><div><h2>Shop by Category</h2><p>Find your favourites in one place.</p></div></div>
+ <div class="categories" id="categoryGrid"></div>
+</section>
+
+<div class="promo" id="deals">
+ <div><div class="eyebrow">THE GUAVZO SPORTS EDIT</div><h2>OWN YOUR NEXT MOVE.</h2>
+ <p>Fresh styles. Big energy. Your moment starts here.</p>
+ <button class="btn" onclick="setCategory('Sports')">SHOP SPORTS ↗</button></div>
+ <div class="promo-art">🏆</div>
+</div>
+
+<section class="section" id="products">
+ <div class="section-title">
+  <div><h2 id="productHeading">Trending Products</h2><p>Explore the GUAVZO collection.</p></div>
+  <span id="resultCount" style="font-size:12px;color:#777">30 products</span>
+ </div>
+ <div class="toolbar">
+  <input id="brandSearch" placeholder="Search brand..." oninput="renderProducts()">
+  <select id="categoryFilter" onchange="renderProducts()"><option value="All">All categories</option></select>
+  <select id="brandFilter" onchange="renderProducts()"><option value="All">All brands</option></select>
+  <select id="sortFilter" onchange="renderProducts()">
+   <option value="featured">Featured</option><option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option><option value="rating">Top Rated</option>
+  </select>
+  <button onclick="clearFilters()">Clear filters</button>
+  <button onclick="showCompare()">Compare <span id="compareCount">0</span></button>
+ </div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="section" id="benefits">
+ <div class="section-title"><div><h2>The GUAVZO Promise</h2><p>A better way to explore shopping.</p></div></div>
+ <div class="trust">
+  <div class="trust-card"><div style="font-size:30px">🛍️</div><b>Wide Collection</b><span>Many categories in one store.</span></div>
+  <div class="trust-card"><div style="font-size:30px">🔎</div><b>Easy Discovery</b><span>Search and filters for products.</span></div>
+  <div class="trust-card"><div style="font-size:30px">❤️</div><b>Your Wishlist</b><span>Save products you like.</span></div>
+  <div class="trust-card"><div style="font-size:30px">💻</div><b>Demo Store</b><span>Built as a web development project.</span></div>
+ </div>
+</section>
+</main>
+
+
+<footer>
+  <div>
+    <div class="logo">GUAV<span>ZO</span></div>
+    <p>Beyond Ordinary.<br>
+    A multi-category shopping website project.</p>
+  </div>
+
+  <div>
+    <h3>Explore</h3>
+    <p>Electronics<br>Fashion<br>Sports<br>Home & Living</p>
+  </div>
+
+  <div>
+    <h3>Customer Care</h3>
+    <p onclick="showHelp()">Help Centre</p>
+    <p onclick="showInfo('Returns','Return requests are a future feature. No real orders are currently placed.')">Returns</p>
+    <p onclick="showInfo('Shipping','Shipping is not enabled in this demo store.')">Shipping</p>
+  </div>
+
+  <div>
+    <h3>About GUAVZO</h3>
+    <p>Founder: Gaurav Gupta</p>
+    <p>Email: <a href="mailto:gauravkumarguptaa07@gmail.com">gauravkumarguptaa07@gmail.com</a></p>
+    <p>Phone: <a href="tel:8271239834">8271239834</a></p>
+    <p>Address: Siwan, Bihar, India</p>
+  </div>
+</footer>
+
+<div class="footer-bottom">© 2026 GUAVZO • Demo shopping website • Product listings and prices are illustrative</div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer">
+ <div class="drawer-head"><h2>Your Cart</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartContent"></div>
+ <div class="cart-summary" id="cartSummary"></div>
+</aside>
+
+<div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()">
+ <div class="modal" id="modalContent"><button class="modal-close" onclick="closeModal()">×</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================================
+// GUAVZO PRODUCT CATALOG — 30 PRODUCTS
+// =====================================
+
+const catalog = [
+{category:"Phones",icon:"📱",photo:"smartphone",items:[
+["Apple","iPhone 17 Pro Max",129999],["Samsung","Galaxy S25 Ultra",119999],["OnePlus","OnePlus 13",69999]]},
+{category:"Shoes",icon:"👟",photo:"sneakers",items:[
+["Nike","Air Max 270",8999],["Adidas","Ultraboost 5",10999],["Puma","Suede Classic",4999]]},
+{category:"Fashion",icon:"👕",photo:"fashion clothing",items:[
+["Zara","Classic Oxford Shirt",2499],["H&M","Oversized Cotton Tee",999],["Nike","Dri-FIT T-Shirt",2499]]},
+{category:"Watches",icon:"⌚",photo:"wristwatch",items:[
+["Casio","Vintage A168 Watch",2999],["Apple","Watch Series 10",39999],["Samsung","Galaxy Watch 7",24999]]},
+{category:"Sports",icon:"🏏",photo:"sports equipment",items:[
+["SG","Cricket Bat",3499],["Nivia","Football",899],["Yonex","Badminton Racket",2499]]},
+{category:"Audio",icon:"🎧",photo:"headphones earbuds",items:[
+["Sony","WH-1000XM5 Headphones",7999],["Apple","AirPods Pro 2",14999],["JBL","Flip 6 Bluetooth Speaker",2999]]},
+{category:"Bags",icon:"🎒",photo:"backpack bags",items:[
+["Wildcraft","Travel Backpack",2499],["American Tourister","Laptop Backpack",2999],["Safari","Travel Trolley Bag",5999]]},
+{category:"Beauty",icon:"✨",photo:"beauty skincare",items:[
+["Lakme","Daily Skin Care Kit",999],["Cetaphil","Daily Cleanser",699],["Neutrogena","Moisturizer",599]]},
+{category:"Home",icon:"🏠",photo:"home decor",items:[
+["Philips","LED Desk Lamp",1499],["Prestige","Electric Kettle",1799],["Milton","Water Bottle",599]]},
+{category:"Accessories",icon:"🕶️",photo:"fashion accessories",items:[
+["Ray-Ban","Wayfarer Classic Sunglasses",7999],["Tommy Hilfiger","Leather Wallet",2999],["Puma","Sports Cap",999]]}
+];
+
+const products=[];
+let id=1;
+catalog.forEach(group=>{
+ group.items.forEach(item=>{
+  const price=item[2];
+  products.push({
+   id:id++,brand:item[0],name:item[1],price,
+   oldPrice:Math.round(price*1.22/10)*10,
+   category:group.category,icon:group.icon,
+   rating:(4+(id%10)/10).toFixed(1),
+   reviews:35+(id*17)%950
+  });
+ });
+});
+
+// =====================================
+// PRODUCT-SPECIFIC IMAGE SEARCH
+// Wikimedia Commons API
+// =====================================
+
+const imageCache={};
+const imageRequests={};
+
+function imageUrl(p){
+ const label=`${p.brand} ${p.name}`.replace(/[<>&]/g,"");
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640">
+ <rect width="100%" height="100%" fill="#eeeeF2"/>
+ <text x="50%" y="43%" text-anchor="middle" font-size="90">${p.icon}</text>
+ <text x="50%" y="60%" text-anchor="middle" font-size="25" fill="#333" font-family="Arial">${label}</text>
+ <text x="50%" y="68%" text-anchor="middle" font-size="17" fill="#777" font-family="Arial">GUAVZO</text>
+ </svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+
+async function loadProductImage(img,id){
+ if(img.dataset.lookupStarted)return;
+ img.dataset.lookupStarted="yes";
+
+ if(imageCache[id]){
+  img.src=imageCache[id];
+  return;
+ }
+
+ if(!imageRequests[id]){
+  imageRequests[id]=(async()=>{
+   try{
+    const p=getProduct(id);
+    const query=`${p.brand} ${p.name}`;
+    const api="https://commons.wikimedia.org/w/api.php"+
+     "?action=query&generator=search&gsrnamespace=6"+
+     "&gsrlimit=8&gsrsearch="+encodeURIComponent(query)+
+     "&prop=imageinfo&iiprop=url&iiurlwidth=640"+
+     "&format=json&origin=*";
+    const response=await fetch(api);
+    if(!response.ok)throw new Error("Image search failed");
+    const data=await response.json();
+    const pages=Object.values(data.query?.pages||{});
+    const match=pages.find(page=>page.imageinfo?.[0]?.thumburl);
+    if(!match)return null;
+    const url=match.imageinfo[0].thumburl;
+    imageCache[id]=url;
+    return url;
+   }catch(error){
+    console.log("Image unavailable:",id);
+    return null;
+   }
+  })();
+ }
+ const url=await imageRequests[id];
+ if(url&&img.isConnected)img.src=url;
+}
+
+function fallbackImage(p){return imageUrl(p)}
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function getProduct(id){return products.find(p=>p.id===Number(id))}
+
+let cart=JSON.parse(localStorage.getItem("guavzoCart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("guavzoWish")||"[]");
+let compare=[];
+let coupon="";
+let currentProduct=null;
+
+function saveState(){
+ localStorage.setItem("guavzoCart",JSON.stringify(cart));
+ localStorage.setItem("guavzoWish",JSON.stringify(wishlist));
+}
+
+function init(){
+ const cats=document.getElementById("categoryGrid");
+ cats.innerHTML=catalog.map(c=>`
+ <button class="cat" onclick="setCategory('${c.category}')">
+ <div class="cat-icon">${c.icon}</div><div class="cat-name">${c.category}</div></button>`).join("");
+
+ document.getElementById("categoryFilter").innerHTML=
+ '<option value="All">All categories</option>'+
+ catalog.map(c=>`<option value="${c.category}">${c.category}</option>`).join("");
+
+ const brands=[...new Set(products.map(p=>p.brand))].sort();
+ document.getElementById("brandFilter").innerHTML=
+ '<option value="All">All brands</option>'+
+ brands.map(b=>`<option value="${b}">${b}</option>`).join("");
+
+ renderProducts();updateCart();updateCounts();
+}
+
+function renderProducts(){
+ let list=[...products];
+ const query=document.getElementById("searchInput").value.toLowerCase().trim();
+ const brandQuery=document.getElementById("brandSearch").value.toLowerCase().trim();
+ const cat=document.getElementById("categoryFilter").value;
+ const brand=document.getElementById("brandFilter").value;
+ const sort=document.getElementById("sortFilter").value;
+
+ list=list.filter(p=>
+  (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query)&&
+  p.brand.toLowerCase().includes(brandQuery)&&
+  (cat==="All"||p.category===cat)&&
+  (brand==="All"||p.brand===brand)
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+
+ document.getElementById("resultCount").textContent=list.length+" products";
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <span class="product-badge">GUAVZO PICK</span>
+  <button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"❤️":"♡"}</button>
+  <div class="product-photo" onclick="showProduct(${p.id})">
+   <img src="${imageUrl(p)}" alt="${p.brand} ${p.name}" loading="lazy"
+    onload="loadProductImage(this,${p.id})">
+  </div>
+  <div class="product-info">
+   <div class="brand">${p.brand} • ${p.category}</div>
+   <div class="product-name">${p.name}</div>
+   <div class="rating">★ ${p.rating} <span style="color:#999">(${p.reviews})</span></div>
+   <span class="price">${money(p.price)}</span>
+   <span class="old-price">${money(p.oldPrice)}</span>
+   <span class="discount">${Math.round((1-p.price/p.oldPrice)*100)}% off</span>
+   <div class="product-buttons">
+    <button class="add" onclick="addToCart(${p.id})">ADD TO CART</button>
+    <button class="compare-btn" onclick="toggleCompare(${p.id})">⇄</button>
+   </div>
+  </div>
+ </article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+}
+
+function goToProducts(){document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+
+function setCategory(cat){
+ document.getElementById("categoryFilter").value=cat;
+ document.getElementById("productHeading").textContent=cat+" Collection";
+ renderProducts();goToProducts();
+}
+
+function clearFilters(){
+ document.getElementById("searchInput").value="";
+ document.getElementById("brandSearch").value="";
+ document.getElementById("categoryFilter").value="All";
+ document.getElementById("brandFilter").value="All";
+ document.getElementById("sortFilter").value="featured";
+ document.getElementById("productHeading").textContent="Trending Products";
+ renderProducts();
+}
+
+function toggleWish(id){
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ saveState();updateCounts();renderProducts();
+ showToast(wishlist.includes(id)?"Added to wishlist":"Removed from wishlist");
+}
+
+function updateCounts(){
+ document.getElementById("wishCount").textContent=wishlist.length;
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("compareCount").textContent=compare.length;
+}
+
+function showWishlist(){
+ const list=products.filter(p=>wishlist.includes(p.id));
+ openModal("♡ Your Wishlist",list.length?
+ `<div class="product-grid">${list.map(p=>miniProduct(p)).join("")}</div>`:
+ `<div class="empty">Your wishlist is empty. Tap ♡ on a product to save it.</div>`);
+}
+
+function miniProduct(p){
+ return `
+ <article class="product">
+  <div class="product-photo" onclick="showProduct(${p.id})">
+   <img src="${imageUrl(p)}" alt="${p.brand} ${p.name}">
+  </div>
+  <div class="product-info">
+   <div class="brand">${p.brand}</div>
+   <div class="product-name">${p.name}</div>
+   <div class="price">${money(p.price)}</div>
+   <button class="add" onclick="addToCart(${p.id})">ADD TO CART</button>
+  </div>
+ </article>`;
+}
+
+function openModal(title,content){
+ document.getElementById("modalContent").innerHTML=`
+ <button class="modal-close" onclick="closeModal()">×</button>
+ <h2>${title}</h2>${content}`;
+ document.getElementById("modalWrap").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("modalWrap").classList.remove("show");
+}
+
+function showProduct(id){
+ const p=getProduct(id);
+ if(!p)return;
+ currentProduct=id;
+ openModal("Product Details",`
+ <div class="detail-layout">
+  <img src="${imageUrl(p)}" alt="${p.name}">
+  <div>
+   <div class="brand">${p.brand} • ${p.category}</div>
+   <h2>${p.name}</h2>
+   <div class="rating">★ ${p.rating} (${p.reviews} reviews)</div>
+   <div class="detail-price">${money(p.price)}</div>
+   <p><del>${money(p.oldPrice)}</del> &nbsp; <span style="color:green">Special demo price</span></p>
+   <p>Explore this product in the GUAVZO demo shopping store.</p>
+   <div class="notice">This is a demonstration website. Product availability, prices and images may not be verified.</div>
+   <button class="btn full" onclick="addToCart(${p.id});closeModal()">ADD TO CART</button>
+   <button class="option" onclick="toggleWish(${p.id});closeModal()">♡ Add to Wishlist</button>
+  </div>
+ </div>`);
+}
+
+function addToCart(id){
+ const p=getProduct(id);
+ if(!p)return;
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({id,qty:1});
+ saveState();updateCart();updateCounts();
+ showToast(p.name+" added to cart!");
+}
+
+function removeFromCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveState();updateCart();updateCounts();
+}
+
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)removeFromCart(id);
+ else{saveState();updateCart();updateCounts();}
+}
+
+function updateCart(){
+ const content=document.getElementById("cartContent");
+ const summary=document.getElementById("cartSummary");
+
+ if(!cart.length){
+  content.innerHTML='<div class="empty">🛒<h3>Your cart is empty</h3><p>Add something you love!</p></div>';
+  summary.innerHTML="";
+  return;
+ }
+
+ content.innerHTML=cart.map(item=>{
+  const p=getProduct(item.id);
+  if(!p)return "";
+  return `
+  <div class="cart-row">
+   <img src="${imageUrl(p)}" alt="${p.name}">
+   <div class="cart-row-info">
+    <b>${p.name}</b>
+    <p class="brand">${p.brand}</p>
+    <strong>${money(p.price)}</strong>
+    <div class="qty">
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     <span>${item.qty}</span>
+     <button onclick="changeQty(${p.id},1)">+</button>
+     <button onclick="removeFromCart(${p.id})">Remove</button>
+    </div>
+   </div>
+  </div>`;
+ }).join("");
+
+ const subtotal=cart.reduce((sum,item)=>{
+  const p=getProduct(item.id);
+  return sum+(p?p.price*item.qty:0);
+ },0);
+
+ summary.innerHTML=`
+ <div class="summary-line"><span>Subtotal</span><b>${money(subtotal)}</b></div>
+ <div class="summary-line"><span>Delivery</span><b>FREE</b></div>
+ <div class="summary-line total"><span>Total</span><span>${money(subtotal)}</span></div>
+ <button class="btn full" onclick="checkout()">PROCEED TO CHECKOUT</button>
+ <p style="font-size:11px;color:#888;margin-top:12px">Demo checkout only. No real payment is collected.</p>`;
+}
+
+function openCart(){
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("cartDrawer").classList.add("open");
+ updateCart();
+}
+
+function closeCart(){
+ document.getElementById("overlay").classList.remove("show");
+ document.getElementById("cartDrawer").classList.remove("open");
+}
+
+function checkout(){
+ if(!cart.length){
+  showToast("Your cart is empty!");
+  return;
+ }
+ const total=cart.reduce((sum,item)=>{
+  const p=getProduct(item.id);
+  return sum+(p?p.price*item.qty:0);
+ },0);
+
+ closeCart();
+ openModal("Demo Checkout",`
+ <div class="notice">This is a demo checkout. It will not place a real order or collect payment.</div>
+ <h3>Order Summary</h3>
+ <div class="summary-line"><span>Items</span><b>${cart.reduce((s,x)=>s+x.qty,0)}</b></div>
+ <div class="summary-line total"><span>Total</span><span>${money(total)}</span></div>
+ <div class="form-row">
+  <label>Your Name</label>
+  <input id="customerName" placeholder="Enter your name">
+ </div>
+ <div class="form-row">
+  <label>Email</label>
+  <input id="customerEmail" type="email" placeholder="Enter your email">
+ </div>
+ <div class="form-row">
+  <label>Delivery Address</label>
+  <input id="customerAddress" placeholder="Enter a sample address">
+ </div>
+ <button class="btn full" onclick="placeDemoOrder()">PLACE DEMO ORDER</button>
+ `);
+}
+
+function placeDemoOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!email||!address){
+  showToast("Please fill all fields!");
+  return;
+ }
+ if(!email.includes("@")||!email.includes(".")){
+  showToast("Enter a valid email address!");
+  return;
+ }
+
+ cart=[];
+ saveState();updateCart();updateCounts();
+ closeModal();
+ showToast("Demo order completed! No real order was placed.");
+}
+
+function toggleCompare(id){
+ if(compare.includes(id)){
+  compare=compare.filter(x=>x!==id);
+  showToast("Removed from compare");
+ }else if(compare.length>=3){
+  showToast("You can compare up to 3 products");
+ }else{
+  compare.push(id);
+  showToast("Added to compare");
+ }
+ updateCounts();
+}
+
+function showCompare(){
+ if(!compare.length){
+  openModal("Compare Products",'<div class="empty">No products selected. Press ⇄ on products to compare.</div>');
+  return;
+ }
+
+ const list=compare.map(getProduct).filter(Boolean);
+ openModal("Compare Products",`
+ <div style="overflow-x:auto">
+ <table style="width:100%;border-collapse:collapse;text-align:left">
+  <tr><th style="padding:10px">Feature</th>${list.map(p=>`<th style="padding:10px">${p.name}</th>`).join("")}</tr>
+  <tr><td style="padding:10px">Brand</td>${list.map(p=>`<td style="padding:10px">${p.brand}</td>`).join("")}</tr>
+  <tr><td style="padding:10px">Category</td>${list.map(p=>`<td style="padding:10px">${p.category}</td>`).join("")}</tr>
+  <tr><td style="padding:10px">Price</td>${list.map(p=>`<td style="padding:10px"><b>${money(p.price)}</b></td>`).join("")}</tr>
+  <tr><td style="padding:10px">Rating</td>${list.map(p=>`<td style="padding:10px">★ ${p.rating}</td>`).join("")}</tr>
+  <tr><td style="padding:10px">Action</td>${list.map(p=>`<td style="padding:10px"><button class="add" onclick="addToCart(${p.id})">Add to Cart</button></td>`).join("")}</tr>
+ </table>
+ </div>
+ <button class="option" onclick="compare=[];updateCounts();closeModal()">Clear Comparison</button>
+ `);
+}
+
+function showHelp(){
+ openModal("GUAVZO Help Centre",`
+ <h3>How can we help?</h3>
+ <p style="margin:12px 0;color:#666">This is a demo shopping website. Here are some quick options.</p>
+ <div class="notice">For questions about this project, contact the website founder.</div>
+ <p><b>Email:</b> gauravkumarguptaa07@gmail.com</p>
+ <p style="margin:12px 0"><b>Common Questions</b></p>
+ <details style="padding:10px;border-bottom:1px solid #ddd">
+  <summary>How do I add a product?</summary>
+  <p style="margin:10px">Click the Add to Cart button on a product.</p>
+ </details>
+ <details style="padding:10px;border-bottom:1px solid #ddd">
+  <summary>How do I use wishlist?</summary>
+  <p style="margin:10px">Click the heart icon on a product.</p>
+ </details>
+ <details style="padding:10px;border-bottom:1px solid #ddd">
+  <summary>Can I make a real payment?</summary>
+  <p style="margin:10px">No. This is currently a demo website.</p>
+ </details>
+ <a href="mailto:gauravkumarguptaa07@gmail.com" class="btn" style="display:inline-block;margin-top:15px">CONTACT US</a>
+ `);
+}
+
+function showAccount(){
+ openModal("My Account",`
+ <div style="text-align:center;padding:20px">
+  <div style="font-size:55px">👤</div>
+  <h2>Welcome to GUAVZO</h2>
+  <p style="color:#777;margin:10px">Your shopping experience starts here.</p>
+  <div class="notice">Account login and registration are not connected in this demo version.</div>
+  <p><b>Founder:</b> Gaurav Gupta</p>
+  <p><b>Email:</b> gauravkumarguptaa07@gmail.com</p>
+ </div>
+ `);
+}
+
+function showInfo(title,message){
+ openModal(title,`<p style="margin-top:18px;color:#666">${message}</p>`);
+}
+
+let toastTimer;
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.style.display="none",2300);
+}
+
+// START THE WEBSITE
+init();
+</script>
+</body>
+</html>
